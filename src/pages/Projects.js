@@ -1,6 +1,7 @@
 import './Projects.css';
 
 const projects = [
+    { title: 'BINGO', href: '/projects/bingo/' },
     { title: 'Alex Brandon Portfolio', href: 'https://alexbrandon.co/' },
     { title: 'Model Madness', href: 'https://modelmadness.dev/' },
     { title: 'Bananza', href: 'https://playbananza.com/' },
