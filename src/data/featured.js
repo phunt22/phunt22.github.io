@@ -18,13 +18,11 @@ export const featured = [
         id: "rev-delivery",
         category: "Mobile Development",
         title: "REV Delivery",
-        subtitle: "App for scooter delivery startup, 8k+ users",
+        subtitle: "App for a scooter delivery startup near UW",
         period: "March 2024 - September 2024 | Seattle, Washington",
-        description: "Solely developed, launched, and matintained mobile app for rapdily growing local scooter delivery startup. The app became the primary revenue driver, accounting for 75%+ of sales with 8k active users and 10k+ monthly orders within a 1mi radius of UW Campus!",
+        description: "Solely developed, launched, and maintained mobile app for rapidly growing local scooter delivery startup. The app became the primary revenue driver, accounting for 75%+ of sales with 8k active users and 10k+ monthly orders within a 1mi radius of UW Campus!",
         skills: ["Mobile Development", "Payment Processing", "Database Management"],
-        attachments: [
-            { name: "Video Demo", url: "/assets/projects/rev_vday_video.mp4" }
-        ],
+        attachments: [],
         img: "/assets/projects/thumbnails/optimized/rev_thumb.png",
         dark: true,
     },
@@ -36,9 +34,7 @@ export const featured = [
         period: "November 2024 - May 2025",
         description: "Second-hand marketplace mobile app for over 500 UW students. Placed 18th (of 180+ teams) in the Dempsey Startup Competition. Headline presenter at UW DubHacks Next's Demo Day",
         skills: ["React Native", "JavaScript", "Google Cloud Platform"],
-        attachments: [
-            { name: "Website", url: "https://rippleu.net" }
-        ],
+        attachments: [],
         img: "/assets/projects/thumbnails/optimized/ripple_thumb.png",
         dark: true,
     },
@@ -46,9 +42,9 @@ export const featured = [
         id: "dr-bayes",
         category: "Data Visualization",
         title: "Dr. Bayes",
-        subtitle: "Interactive Bayesian inference \nvisualization",
+        subtitle: "Interactive Bayesian inference visualization",
         period: "January 2025 - March 2025",
-        description: "Interactive data visualization that demonstrates how diagnostic probabilites can change with different symptom profiles using Bayesian inference with real COVID-19 data.",
+        description: "Interactive data visualization that demonstrates how diagnostic probabilities can change with different symptom profiles using Bayesian inference with real COVID-19 data.",
         skills: ["JavaScript", "HTML", "D3.js", "Probability Theory"],
         attachments: [
             { name: "Website", url: "https://dr-bayes-41882b.pages.cs.washington.edu/" },
@@ -63,7 +59,7 @@ export const featured = [
         title: "ngram Model",
         subtitle: "Lightweight character prediction model",
         period: "January 2025 - March 2025",
-        description: "A lightweight model to predict the three most likely next characters in a text string. Combined a 5-gram and a unigram model to optimize for speed while maintaing a high accuracy",
+        description: "A lightweight model to predict the three most likely next characters in a text string. Combined a 5-gram and a unigram model to optimize for speed while maintaining a high accuracy",
         skills: ["Python", "Bash", "Google Cloud Platform"],
         attachments: [
             { name: "Project Report", url: "/assets/projects/nlp_final_report_formatted.pdf" }
@@ -75,7 +71,7 @@ export const featured = [
         id: "kinarow",
         category: "Machine Learning",
         title: "KInARow (LeBot)",
-        subtitle: "AI Agent playing KInARow (with the personality of LeBron)",
+        subtitle: "Connect 4 agent with the personality of LeBron",
         period: "September 2024 - December 2024",
         description: 'Developed an AI agent to play a variation of connect 4 with a variable size. Used an A* search with a defensive and attacking heuristic. Agent makes "utterances" with the personality of LeBron James, based on the game state',
         skills: ["Python", "Machine Learning"],
@@ -116,7 +112,7 @@ export const featured = [
         id: "snapchat-lenses",
         category: "Snapchat Lenses",
         title: "Snapchat Lenses",
-        subtitle: "6 Snapchat lenses gaining 12 million views",
+        subtitle: "Six lenses, and my introduction to computer science",
         period: "January 2021 - January 2022",
         description: "Created 6 lenses gaining over 12 million views and 700k shares. While not very great, they were very fun to make and were my introduction to computer science",
         skills: ["Snapchat Lens Studio"],

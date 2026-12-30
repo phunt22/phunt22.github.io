@@ -1,18 +1,18 @@
 .thought-page {
-    max-width: 720px;
-    margin: 0;
-    padding: var(--space-3xl) var(--space-xl) var(--space-4xl) clamp(var(--space-xl), 14vw, 260px);
+    width: min(100% - 48px, 640px);
+    margin: 0 auto;
+    padding: clamp(32px, 7vh, 80px) 0 100px;
 }
 
 .thought-page__header {
-    margin-bottom: var(--space-3xl);
+    margin-bottom: clamp(32px, 5vh, 56px);
 }
 
 .thought-page__lead-images {
     display: flex;
     align-items: flex-end;
     gap: var(--space-sm);
-    margin-bottom: var(--space-xl);
+    margin-bottom: clamp(28px, 3vw, 40px);
 }
 
 .thought-page__lead-image {
@@ -46,8 +46,9 @@
     font-family: var(--font-serif);
     font-optical-sizing: auto;
     color: var(--color-text);
-    font-size: 1.25rem;
-    line-height: 1.6;
+    font-size: clamp(1.1875rem, 1.55vw, 1.375rem);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
 }
 
 .thought-page__body p {
@@ -123,4 +124,37 @@
     margin-top: var(--space-sm);
     font-size: var(--text-sm);
     color: var(--color-text-muted);
+}
+
+.next-essay {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 3vw, 36px);
+    margin-top: clamp(80px, 9vw, 112px);
+    text-decoration: none;
+}
+
+.next-essay__art {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2%;
+    flex: none;
+    width: clamp(70px, 8vw, 112px);
+    aspect-ratio: 1;
+}
+
+.next-essay__art img { width: 100%; height: 100%; object-fit: contain; }
+.next-essay__art--pair img { width: 43%; image-rendering: pixelated; }
+
+.next-essay__title {
+    font: 700 clamp(32px, 3.6vw, 52px)/1.05 var(--font-serif);
+    letter-spacing: -.04em;
+    text-wrap: balance;
+}
+
+.next-essay:is(:hover, :focus-visible) .next-essay__title {
+    text-decoration: underline;
+    text-decoration-thickness: .03em;
+    text-underline-offset: .12em;
 }

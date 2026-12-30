@@ -1,38 +1,41 @@
 import { Link } from 'react-router-dom';
 import AnimatedPage from '../components/AnimatedPage';
-import ThemedPageHeader from '../components/ThemedPageHeader';
+import SiteHeader from '../components/SiteHeader';
 import { thoughts } from '../data/thoughts';
 import './Thoughts.css';
 
-const THEME = { bg: '#f0f0f0', text: '#1a1a1a' };
-
-function Thoughts() {
+export default function Thoughts() {
     return (
-        <>
-            <ThemedPageHeader title="writing" backTo="/" theme={THEME} />
+        <main>
+            <SiteHeader current="writing" />
+            <h1 className="thoughts__title">Writing</h1>
             <AnimatedPage>
-                <div className="thoughts">
-                    <ul className="thoughts__list">
-                        {thoughts.map((thought) => (
-                            <li key={thought.slug} className="thoughts__item">
-                                {thought.published ? (
-                                    <Link to={`/writing/${thought.slug}`} className="thoughts__card">
-                                        <h2 className="thoughts__title">{thought.title}</h2>
-                                        {thought.blurb && <p className="thoughts__blurb">{thought.blurb}</p>}
-                                    </Link>
+                <ul className="thoughts">
+                    {thoughts.map(({ slug, published, title, blurb, image, pair }) => {
+                        const content = (
+                            <>
+                                <div className="thoughts__art">
+                                    {image && <img src={image} alt="" />}
+                                    {pair && image && <img src={image} alt="" />}
+                                </div>
+                                <div>
+                                    <h2>{title}</h2>
+                                    {blurb && <p>{blurb}</p>}
+                                </div>
+                            </>
+                        );
+                        return (
+                            <li key={slug}>
+                                {published ? (
+                                    <Link to={'/writing/' + slug} className="thoughts__entry">{content}</Link>
                                 ) : (
-                                    <div className="thoughts__card thoughts__card--draft">
-                                        <h2 className="thoughts__title">{thought.title}</h2>
-                                        <p className="thoughts__blurb">{thought.blurb}</p>
-                                    </div>
+                                    <div className="thoughts__entry thoughts__draft">{content}</div>
                                 )}
                             </li>
-                        ))}
-                    </ul>
-                </div>
+                        );
+                    })}
+                </ul>
             </AnimatedPage>
-        </>
+        </main>
     );
 }
-
-export default Thoughts;
