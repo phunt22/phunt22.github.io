@@ -282,6 +282,7 @@ html.pj-open body { position: fixed; inset: 0; }
     font-size: 48px;
 }
 
+.pj.desk .chrome { z-index: 1; }
 .pj.desk .site-header { left: 0; right: 0; top: 0; pointer-events: none; }
 .pj.desk .site-header a { pointer-events: auto; }
 .pj .landing .site-header { margin: -20px -20px 0; }

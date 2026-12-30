@@ -15,57 +15,45 @@ npm run optimize-images  # Run image optimization script
 
 ## Architecture Overview
 
-Personal portfolio site for Will Hunt built with React 19 and Framer Motion. Deployed to GitHub Pages at `phunt22.github.io`.
+Personal portfolio site for Will Hunt, built with React 19 (Create React App) and Framer Motion. Live at `wunt.dev`.
+
+`npm run deploy` builds and pushes `build/` to the `gh-pages` branch, which is what GitHub Pages serves. Merging to `main` does not deploy.
 
 ### Routing
 
-Uses **HashRouter** (not BrowserRouter) for GitHub Pages compatibility. Routes defined in `src/App.js`:
-- `/` - Home page (`CleanHome.js`) with interactive hero
-- `/projects` - Portfolio showcase (`Projects.js`) with modal cards
+Uses **BrowserRouter**. Routes are in `src/App.js`. GitHub Pages needs a real file for every address, so `scripts/build-pages.js` writes a static HTML page per route after the build. **A new page needs both** a route in `src/App.js` and an entry in `src/data/site.js` (title, description, redirects, link previews). Projects are added to `site.js` automatically.
 
-### Key Pages
+- `/` - `Home.js`
+- `/projects`, `/projects/:id` - `Projects.js`
+- `/writing`, `/writing/<slug>` - `Thoughts.js` and one component per essay, using `ThoughtPage`
+- `/favorites`, `/favorites/:year` - `Favorites.js`, `FavoritesYear.js`
+- `/projects/bingo/` is a standalone game in `public/projects/bingo/`. Its project page is `/projects/bingo-card`; never give a project the id `bingo`.
 
-**`src/pages/CleanHome.js`** - Hero page with sophisticated animations:
-- Custom cursor with drawing trail (press 'c' to clear)
-- Per-letter proximity-based hover effects
-- Magnetic buttons and navigation items
-- Session-based intro animation (plays once via sessionStorage)
+### Projects
 
-**`src/pages/Projects.js`** - Project grid with expandable modal:
-- Variable-sized card layout
-- Framer Motion `layoutId` for smooth modal transitions
-- Skill tags and attachment links
+- `src/data/projects.js` - every project: id, title, line, colors, picture sizes, links. Order is the order in the wheel.
+- `src/projects/writing/<id>.js` - longer writing for one project (small markdown subset, documented in `index.js` there). No file means the page shows just its picture, line and links.
+- `public/assets/projects/art/<id>.webp` - the picture.
+- `src/projects/engine.js` - the wheel, pages and scroll. Plain DOM on purpose: the scroll is driven frame by frame. `Projects.js` mounts it and connects it to the router. Numbers that decide how it feels are in `FEEL`.
 
-### Data Layer
+How the scroll must behave: a soft scroll at either end gives a little and springs back; a hard one brings in the next or previous project. One swipe never moves more than one project, and there are no timed cooldowns. Check changes in Safari as well as Chrome.
 
-- `src/data/projects.js` - Project objects with id, category, title, description, skills[], attachments[], images
-- `src/data/socialLinks.js` - Social platform links with icons
+### Data shared with Node scripts
 
-### Animation Patterns
-
-1. **One-time intros**: Check `sessionStorage` before animating
-2. **Proximity effects**: Mouse position tracked for letter/button attraction
-3. **Spring physics**: Magnetic effects use spring config (stiffness 50-300, damping 20-40)
-4. **Scroll transforms**: Navbar uses `useTransform` for scroll-based glassmorphism
-5. **Layout animations**: Modal uses `layoutId` pairing between card and expanded view
+`src/data/site.js` and `src/data/projects.js` are CommonJS because the build scripts read them too. Don't use object spread in either: the dev server accepts it, but the production build fails.
 
 ### Styling
 
-Tailwind CSS with custom config in `tailwind.config.js`:
-- Custom social colors: `github`, `linkedin`, `strava`, `email`
-- Custom `footerFade` animation
+- Plain CSS, one file per page or component. Prefer this over Tailwind utilities.
+- Design tokens are in `src/index.css` under `:root`; use them with `var(--token-name)`.
 
 ### Fonts
 
-- **Clash Display** (`font-clash`) — Display/title font, used for headings. Weight: medium (500).
-- **Archivo** (`font-archivo`) — Body font, set as the default in `index.css`. Imported from Fontshare.
-- **Note:** Satoshi (Fontshare) is a strong alternative pairing with Clash Display if Archivo doesn't work out — same foundry, designed to complement each other.
+- **Clash Display** (`--font-display`) - header and display text
+- **Archivo** (`--font-body`) - body
+- **Newsreader** (`--font-serif`) - essays and project writing
 
 ### Assets
 
-Static files in `public/assets/`:
-- `optimized/` - Headshots
-- `projects/` - Project thumbnails, videos, PDFs
-
-The resume source is `resume/Resume.tex`. The generated (gitignored) PDF is
-`src/assets/Resume.pdf`; it is compiled automatically before start/build/deploy.
+- `public/generated/` is gitignored. `scripts/optimize-images.js` creates it before start and build: resized photos, icons and link preview cards.
+- The resume source is `resume/Resume.tex`. The generated (gitignored) PDF is `src/assets/Resume.pdf`; it is compiled automatically before start/build/deploy.
