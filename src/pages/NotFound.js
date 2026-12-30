@@ -15,14 +15,14 @@ export default function NotFound() {
             <h1>404</h1>
             <p>Can't find that page</p>
             <Link to="/">Back home</Link>
-            <button className="not-found__track" aria-label="Run a lap" onClick={runLap}>
+            <button className="not-found__track" aria-label="Take a lap" onClick={runLap}>
                 <span
                     aria-hidden="true"
                     className={queuedLaps ? 'not-found__dot running' : 'not-found__dot'}
                     style={{ animationIterationCount: queuedLaps }}
                     onAnimationEnd={() => setQueuedLaps(0)}
                 />
-                <span aria-live="polite">{laps ? laps * 400 + ' m' : 'Run a lap'}</span>
+                <span aria-live="polite">{laps ? laps * 400 + ' m' : 'Take a lap'}</span>
             </button>
         </main>
     );
