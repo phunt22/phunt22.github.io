@@ -1,20 +1,12 @@
-import { useState, useMemo } from 'react';
-import { useParams } from 'react-router-dom';
+import { useState } from 'react';
+import { useParams, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
 import AnimatedPage from '../components/AnimatedPage';
 import ThemedPageHeader from '../components/ThemedPageHeader';
 import { FavoriteGridCard, FavoriteModal } from '../components/FavoriteCard';
-import { getFavoritesByYear, filterByTypes, FAVORITE_TYPES, TYPE_LABELS, getYearTheme } from '../data/favorites';
+import NotFound from './NotFound';
+import { FAVORITE_YEARS, shuffleArray, getFavoritesByYear, filterByTypes, FAVORITE_TYPES, TYPE_LABELS, getYearTheme } from '../data/favorites';
 import './FavoritesYear.css';
-
-const shuffleArray = (array) => {
-    const shuffled = [...array];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    return shuffled;
-};
 
 function FilterBar({ activeFilters, toggleFilter, clearFilters }) {
     const types = Object.values(FAVORITE_TYPES);
@@ -30,7 +22,8 @@ function FilterBar({ activeFilters, toggleFilter, clearFilters }) {
                                 key={type}
                                 onClick={() => toggleFilter(type)}
                                 className="filter-bar__button"
-                                animate={{ color: activeFilters.has(type) ? '#ffffff' : '#6b7280' }}
+                                aria-pressed={activeFilters.has(type)}
+                                animate={{ color: activeFilters.has(type) ? '#ffffff' : '#c7c7c7' }}
                                 transition={{ duration: 0.1 }}
                                 whileHover={{
                                     scale: 1.05,
@@ -48,7 +41,7 @@ function FilterBar({ activeFilters, toggleFilter, clearFilters }) {
                     {hasActiveFilters && (
                         <motion.button
                             onClick={clearFilters}
-                            className="filter-bar__clear"
+                            className="filter-bar__clear" aria-label="Clear filters"
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
@@ -68,17 +61,19 @@ function FilterBar({ activeFilters, toggleFilter, clearFilters }) {
 
 export default function FavoritesYear() {
     const { year } = useParams();
-    const [openId, setOpenId] = useState(null);
+    if (!FAVORITE_YEARS.map(String).includes(year)) return <NotFound />;
+    return <YearGallery key={year} year={year} />;
+}
+
+function YearGallery({ year }) {
+    const [params, setParams] = useSearchParams();
     const [isHoverSuppressed, setIsHoverSuppressed] = useState(false);
     const [activeFilters, setActiveFilters] = useState(new Set());
 
     const theme = getYearTheme(year);
-    const yearFavorites = getFavoritesByYear(year);
-
-    const stableOrder = useMemo(() => {
-        return shuffleArray(yearFavorites);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [year]);
+    const [stableOrder, setOrder] = useState(() => shuffleArray(getFavoritesByYear(year)));
+    const selected = stableOrder.find(item => item.id === params.get('pick'));
+    const openId = selected?.id;
 
     const displayedFavorites = filterByTypes(stableOrder, activeFilters);
 
@@ -93,10 +88,10 @@ export default function FavoritesYear() {
 
     const clearFilters = () => setActiveFilters(new Set());
 
-    const open = (id) => setOpenId(id);
+    const open = (id) => setParams({ pick: id }, { replace: true });
     const close = () => {
         setIsHoverSuppressed(true);
-        setOpenId(null);
+        setParams({}, { replace: true });
     };
 
     const restoreHover = () => {
@@ -109,7 +104,11 @@ export default function FavoritesYear() {
 
     return (
         <>
-            <ThemedPageHeader title={year} backTo="/favorites" theme={theme} />
+            <ThemedPageHeader title={year} backTo="/favorites" theme={theme}>
+                <button className="favorites-year__shuffle" onClick={() => setOrder(shuffleArray)}>
+                    shuffle
+                </button>
+            </ThemedPageHeader>
             <AnimatedPage>
             <div className="favorites-year">
                 <div className={wrapperClassName} onPointerMove={restoreHover}>
@@ -132,7 +131,7 @@ export default function FavoritesYear() {
                             {openId && (
                                 <FavoriteModal
                                     key="modal"
-                                    data={displayedFavorites.find((f) => f.id === openId) || yearFavorites.find((f) => f.id === openId)}
+                                    data={selected}
                                     onClose={close}
                                 />
                             )}

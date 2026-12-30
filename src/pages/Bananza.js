@@ -5,7 +5,7 @@ export default function Bananza() {
         <ProjectPreview
             title="Bananza"
             blurb="A fast-moving multiplayer word game about building, rearranging, and thinking on your feet."
-            url="http://localhost:5173"
+            url="https://playbananza.com/"
         >
             <p>
                 Bananza started as an experiment in making a familiar tabletop game feel

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import './BackLink.css';
 
-export default function BackLink({ to = '/', label = 'Back to home' }) {
+export default function BackLink({ to = '/', label = to === '/' ? 'Back to home' : 'Back to ' + to.slice(1) }) {
     return (
         <Link to={to} className="back-link" aria-label={label}>
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">

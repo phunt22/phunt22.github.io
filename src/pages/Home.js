@@ -1,14 +1,18 @@
 import './Home.css';
+import resumePdf from '../assets/Resume.pdf';
 import { Link } from 'react-router-dom';
 import { socialLinks } from '../data/socialLinks';
 
 function Home() {
     return (
-        <div className="home">
+        <main className="home">
             <div className="home__left">
                 <div className="home__portrait">
                     <img
-                        src="/assets/landing_headshot.JPG"
+                        src="/generated/will-1040.webp"
+                        srcSet="/generated/will-480.webp 480w, /generated/will-1040.webp 1040w"
+                        sizes="(max-width: 768px) 300px, (max-width: 1180px) 44vw, 520px"
+                        fetchPriority="high"
                         alt="Will Hunt"
                         className="home__headshot"
                         draggable={false}
@@ -48,10 +52,10 @@ function Home() {
                     </p>
                 </div>
                 <nav className="home__links">
-                    <Link to="/featured">Featured</Link>
                     <Link to="/favorites">Favorites</Link>
-                    <Link to="/thoughts">Thoughts</Link>
+                    <Link to="/writing">Writing</Link>
                     <Link to="/projects">Projects</Link>
+                    <a href={resumePdf} target="_blank" rel="noreferrer">Resume ↗</a>
                 </nav>
                 <div className="home__socials home__socials--mobile">
                     {socialLinks.map((social) => (
@@ -68,7 +72,7 @@ function Home() {
                     ))}
                 </div>
             </div>
-        </div>
+        </main>
     );
 }
 

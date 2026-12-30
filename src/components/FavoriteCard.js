@@ -1,5 +1,7 @@
+import { useLayoutEffect, useRef } from 'react';
 import { motion, usePresence } from 'framer-motion';
 import './FavoriteCard.css';
+import { thumbnail } from '../data/favorites';
 
 const getBrightness = (hex) => {
     const r = parseInt(hex.slice(1, 3), 16);
@@ -24,6 +26,15 @@ export function FavoriteGridCard({ data, onOpen, hoverEnabled = true, isOpen = f
             layoutId={data.id}
             className={cardClassName}
             onClick={() => onOpen(data.id)}
+            role="button"
+            tabIndex={0}
+            aria-label={data.title + ' by ' + data.author}
+            onKeyDown={event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    onOpen(data.id);
+                }
+            }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -35,7 +46,8 @@ export function FavoriteGridCard({ data, onOpen, hoverEnabled = true, isOpen = f
             <div className="favorite-card__bg" style={{ backgroundColor: data.bgColor }} />
 
             <img
-                src={data.image}
+                src={thumbnail(data)}
+                loading="lazy" decoding="async"
                 alt={data.title}
                 className={imageClassName}
                 draggable={false}
@@ -67,7 +79,8 @@ function FavoriteContent({ data }) {
 
     return (
         <div className="favorite-modal__body">
-            {data.description && (
+            <img className="favorite-modal__art" src={data.image} alt={data.title} />
+            {data.description && data.description !== 'coming soon' && (
                 <p className="favorite-modal__description">{renderDescription()}</p>
             )}
         </div>
@@ -82,6 +95,13 @@ export function FavoriteModal({ data, onClose }) {
     const selectionText = isLight ? '#000000' : '#ffffff';
     const modalId = `fav-modal-${data.id}`;
 
+    const dialog = useRef(null);
+    useLayoutEffect(() => {
+        const element = dialog.current;
+        element.showModal();
+        return () => element.close();
+    }, []);
+
     const finishExit = (event) => {
         if (!isPresent && event.target === event.currentTarget) {
             safeToRemove();
@@ -89,7 +109,13 @@ export function FavoriteModal({ data, onClose }) {
     };
 
     return (
-        <aside
+        <dialog
+            ref={dialog}
+            aria-labelledby={modalId + '-title'}
+            onCancel={event => {
+                event.preventDefault();
+                onClose();
+            }}
             className={`favorite-modal${isPresent ? '' : ' favorite-modal--exiting'}`}
             onAnimationEnd={finishExit}
         >
@@ -112,7 +138,7 @@ export function FavoriteModal({ data, onClose }) {
 
                 <div className="favorite-modal__bar" style={{ backgroundColor: data.bgColor }}>
                     <div className="favorite-modal__heading">
-                        <h2 className="favorite-modal__title" style={{ color: barText }}>
+                        <h2 id={modalId + '-title'} className="favorite-modal__title" style={{ color: barText }}>
                             {data.title}
                         </h2>
                         <p className="favorite-modal__author" style={{ color: barTextSecondary }}>
@@ -121,6 +147,7 @@ export function FavoriteModal({ data, onClose }) {
                     </div>
                     <motion.button
                         className="favorite-modal__close"
+                        aria-label="Close favorite"
                         style={{ color: barText }}
                         onClick={onClose}
                         whileHover={{ opacity: 1 }}
@@ -134,6 +161,6 @@ export function FavoriteModal({ data, onClose }) {
 
                 <FavoriteContent data={data} />
             </motion.div>
-        </aside>
+        </dialog>
     );
 }

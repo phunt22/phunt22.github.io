@@ -96,7 +96,16 @@
     opacity: 0.7;
 }
 
-.favorite-modal {
+.favorite-modal::backdrop { background: transparent; }
+
+.favorite-modal[open] {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: 0;
+    border: none;
+    background: transparent;
     position: fixed;
     inset: 0;
     z-index: 50;
@@ -205,4 +214,21 @@
 
 .favorite-modal__description a:hover {
     color: var(--color-text);
+}
+
+.favorite-modal__art {
+    margin: auto;
+    max-height: 47svh;
+    object-fit: contain;
+}
+
+.favorite-modal__art + p {
+    margin-top: var(--space-lg);
+}
+
+.favorite-card:focus-visible {
+    outline: 4px solid white;
+    outline-offset: -6px;
+    box-shadow: 0 0 0 2px black;
+    z-index: 1;
 }

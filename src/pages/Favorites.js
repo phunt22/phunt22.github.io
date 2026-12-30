@@ -1,9 +1,9 @@
-import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import { useLayoutEffect, useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import AnimatedPage from '../components/AnimatedPage';
+import { useReducedMotion } from 'framer-motion';
 import ThemedPageHeader from '../components/ThemedPageHeader';
 import {
+    shuffleArray, thumbnail,
     FAVORITE_YEARS,
     FAVORITE_SECTIONS,
     getYearTheme,
@@ -13,200 +13,102 @@ import './Favorites.css';
 
 const NOISE_BG = `url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`;
 
-// Track cursor globally so banners can detect "already hovered" on mount
-// (browsers don't fire mouseenter for a stationary cursor after SPA navigation).
-let lastPointerX = -1;
-let lastPointerY = -1;
-if (typeof window !== 'undefined') {
-    window.addEventListener('pointermove', (e) => {
-        lastPointerX = e.clientX;
-        lastPointerY = e.clientY;
-    }, { passive: true });
-}
+// Spread the covers along a continuous current. The invisible part of the
+// circuit gives each image time to clear the edge before wrapping around.
+function useCoverDrift(stream, count) {
+    const reducedMotion = useReducedMotion();
 
-function FlyingImage({ src, speed, onDone }) {
-    const style = useMemo(() => {
-        const size = 48 + Math.random() * 40;
-        const topPercent = 5 + Math.random() * 70;
-        const rotation = -20 + Math.random() * 40;
-        const baseDuration = 4 + Math.random() * 2.5;
-        const duration = baseDuration / speed;
+    useLayoutEffect(() => {
+        const container = stream.current;
+        if (!count) return;
+        const covers = Array.from(container.children);
+        let width, height, size, frame;
+        let time = 0;
+        let previous;
 
-        return {
-            position: 'absolute',
-            top: `${topPercent}%`,
-            left: 0,
-            width: `${size}px`,
-            height: `${size}px`,
-            objectFit: 'cover',
-            pointerEvents: 'none',
-            '--rot': `${rotation}deg`,
-            animation: `flyAcross ${duration}s linear forwards`,
-            boxShadow: '0 4px 16px rgba(0,0,0,0.3)',
-        };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+        function draw() {
+            const period = Math.max(22, Math.min(40, width / 36));
+            const track = 2 * width + 2 * size;
+            const wave = time * 0.44;
+            const clearance = Math.min(0.22, (width * 0.1 + size * 0.6) / height);
+            covers.forEach((cover, index) => {
+                // Different phases let neighboring covers rise and bank independently.
+                const phase = index * 2.4;
+                const sway = Math.sin(wave + phase);
+                const depth = Math.cos(phase * 0.7 + time * 0.21);
+                const progress = (index + 0.5) / count + time / period;
+                const x = ((progress + Math.min(0.023, 0.28 / count) * sway) % 1) * track - size;
+                const side = index % 2 ? -1 : 1;
+                const offset = 0.23 + 0.17 * Math.sin(phase * 0.81 + time * 0.27)
+                    + 0.045 * Math.sin(phase + time * 0.66);
 
-    return (
-        <img
-            src={src}
-            alt=""
-            draggable={false}
-            style={style}
-            onAnimationEnd={onDone}
-        />
-    );
-}
-
-function Banner({ label, to, theme, imageSrcs = [], index }) {
-    const [isHovered, setIsHovered] = useState(false);
-    const [flyingImages, setFlyingImages] = useState([]);
-    const [shineKey, setShineKey] = useState(0);
-    const nextId = useRef(0);
-    const hoverStart = useRef(0);
-    const bannerRef = useRef(null);
-
-    useEffect(() => {
-        if (!bannerRef.current || lastPointerX < 0) return;
-        const rect = bannerRef.current.getBoundingClientRect();
-        if (
-            lastPointerX >= rect.left && lastPointerX <= rect.right &&
-            lastPointerY >= rect.top && lastPointerY <= rect.bottom
-        ) {
-            setIsHovered(true);
-            setShineKey((k) => k + 1);
+                // Bend the inner paths around the year, leaving space for the type.
+                const distance = (x / width - 0.5) * 2.8;
+                const bend = Math.exp(-(distance ** 4));
+                const y = height * (0.5 + side * (offset + clearance * bend * (1 - offset / 0.45)));
+                const tilt = 8 * sway + 9 * Math.sin(phase + time * 0.23);
+                const scale = 0.85 + 0.2 * depth;
+                cover.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) rotate(${tilt}deg) scale(${scale})`;
+            });
         }
-    }, []);
 
-    const getSpeed = useCallback(() => {
-        const elapsed = (Date.now() - hoverStart.current) / 1000;
-        return Math.min(1 + elapsed * 0.375, 4);
-    }, []);
+        function resize() {
+            width = container.clientWidth;
+            height = container.clientHeight;
+            size = covers[0].offsetWidth;
+            if (width && height) draw();
+        }
 
-    const spawnImage = useCallback(() => {
-        const src = imageSrcs[Math.floor(Math.random() * imageSrcs.length)];
-        const id = nextId.current++;
-        const speed = getSpeed();
-        setFlyingImages(prev => [...prev, { id, src, speed }]);
-    }, [imageSrcs, getSpeed]);
+        function tick(now) {
+            // Avoid jumping across the page when a background tab becomes visible.
+            if (previous !== undefined) time += Math.min(now - previous, 64) / 1000;
+            previous = now;
+            if (width && height) draw();
+            frame = requestAnimationFrame(tick);
+        }
 
-    const removeImage = useCallback((id) => {
-        setFlyingImages(prev => prev.filter(img => img.id !== id));
-    }, []);
+        const observer = new ResizeObserver(resize);
+        observer.observe(container);
+        resize();
+        if (!reducedMotion) frame = requestAnimationFrame(tick);
+        return () => {
+            observer.disconnect();
+            cancelAnimationFrame(frame);
+        };
+    }, [stream, count, reducedMotion]);
+}
 
-    useEffect(() => {
-        if (!isHovered || imageSrcs.length === 0) return;
-
-        hoverStart.current = Date.now();
-
-        let timeoutId;
-        timeoutId = setTimeout(() => {
-            for (let i = 0; i < 4; i++) {
-                setTimeout(() => spawnImage(), i * 150);
-            }
-
-            const scheduleNext = () => {
-                const speed = getSpeed();
-                const delay = Math.max(400 / speed, 80);
-                timeoutId = setTimeout(() => {
-                    spawnImage();
-                    scheduleNext();
-                }, delay);
-            };
-            scheduleNext();
-        }, 200);
-
-        return () => clearTimeout(timeoutId);
-    }, [isHovered, spawnImage, getSpeed, imageSrcs.length]);
+function Banner({ label, to, theme, items = [] }) {
+    const stream = useRef(null);
+    const covers = useMemo(() => shuffleArray(items), [items]);
+    useCoverDrift(stream, covers.length);
 
     return (
-        <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.3, delay: 0.05 + index * 0.05 }}
-        >
-            <Link to={to} className="favorites__banner-link">
-                <motion.div
-                    ref={bannerRef}
-                    className="favorites__banner"
-                    style={{ backgroundColor: theme.bg }}
-                    onMouseEnter={() => { setIsHovered(true); setShineKey(k => k + 1); }}
-                    onMouseLeave={() => setIsHovered(false)}
-                >
-                    <div className="favorites__noise" style={{ backgroundImage: NOISE_BG }} />
-
-                    {flyingImages.map((img) => (
-                        <FlyingImage
-                            key={img.id}
-                            src={img.src}
-                            speed={img.speed}
-                            onDone={() => removeImage(img.id)}
-                        />
-                    ))}
-
-                    <motion.span
-                        className="favorites__label"
-                        style={{ color: theme.text }}
-                        animate={{ scale: isHovered ? 1.08 : 1 }}
-                        transition={{ type: 'spring', stiffness: 260, damping: 36 }}
-                    >
-                        {label}
-                        {shineKey > 0 && (
-                            <span
-                                key={shineKey}
-                                aria-hidden="true"
-                                className="favorites__label-shine"
-                                style={{ '--shine-color': theme.bg }}
-                                onAnimationEnd={() => setShineKey(0)}
-                            >
-                                {label}
-                            </span>
-                        )}
-                    </motion.span>
-                </motion.div>
+        <section className="favorites__banner" style={{ backgroundColor: theme.bg, color: theme.text }}>
+            <div className="favorites__noise" style={{ backgroundImage: NOISE_BG }} />
+            <div ref={stream} className="favorites__stream" aria-hidden="true">
+                {covers.map(item => (
+                    <img key={item.id} className="favorites__flight" src={thumbnail(item)} decoding="async" alt="" draggable={false} />
+                ))}
+            </div>
+            <Link className="favorites__banner-link" to={to}>
+                <span className="favorites__label">{label}</span>
             </Link>
-        </motion.div>
+        </section>
     );
 }
 
 export default function Favorites() {
-    const yearBanners = FAVORITE_YEARS.map((year) => ({
-        key: `year-${year}`,
-        label: String(year),
-        to: `/favorites/${year}`,
-        theme: getYearTheme(year),
-        imageSrcs: getFavoritesByYear(year).filter(f => f.image).map(f => f.image),
-    }));
-
-    const sectionBanners = FAVORITE_SECTIONS.map((section) => ({
-        key: `section-${section.slug}`,
-        label: section.label,
-        to: `/favorites/${section.slug}`,
-        theme: section.theme,
-        imageSrcs: [],
-    }));
-
-    const banners = [...yearBanners, ...sectionBanners];
-
-    const FAVORITES_THEME = { bg: '#f0f0f0', text: '#1a1a1a' };
-
     return (
-        <>
-            <ThemedPageHeader title="favorites" backTo="/" theme={FAVORITES_THEME} />
-            <AnimatedPage>
-                <div className="favorites">
-                    {banners.map((banner, index) => (
-                        <Banner
-                            key={banner.key}
-                            label={banner.label}
-                            to={banner.to}
-                            theme={banner.theme}
-                            imageSrcs={banner.imageSrcs}
-                            index={index}
-                        />
-                    ))}
-                </div>
-            </AnimatedPage>
-        </>
+        <div className="favorites">
+            <ThemedPageHeader title="favorites" backTo="/" theme={{ bg: '#f0f0f0', text: '#1a1a1a' }} />
+            {FAVORITE_YEARS.map(year => (
+                <Banner key={year} label={year} to={'/favorites/' + year} theme={getYearTheme(year)}
+                    items={getFavoritesByYear(year).filter(item => item.image)} />
+            ))}
+            {FAVORITE_SECTIONS.map(section => (
+                <Banner key={section.slug} {...section} to={'/favorites/' + section.slug} />
+            ))}
+        </div>
     );
 }

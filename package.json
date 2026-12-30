@@ -2,7 +2,7 @@
   "name": "persweb",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://phunt22.github.io",
+  "homepage": "https://wunt.dev",
   "dependencies": {
     "@tailwindcss/vite": "^4.1.10",
     "framer-motion": "^12.18.1",
@@ -14,15 +14,16 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "prestart": "npm run resume:build",
+    "prestart": "npm run resume:build && npm run optimize-images",
     "start": "react-scripts start",
-    "prebuild": "npm run resume:build",
+    "prebuild": "npm run resume:build && npm run optimize-images",
     "build": "react-scripts build",
     "eject": "react-scripts eject",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
     "resume:build": "./scripts/build-resume.sh",
-    "optimize-images": "./scripts/optimize-images.sh"
+    "optimize-images": "node scripts/optimize-images.js",
+    "postbuild": "node scripts/build-pages.js"
   },
   "eslintConfig": {
     "extends": [
@@ -44,6 +45,7 @@
   "devDependencies": {
     "autoprefixer": "^10.4.21",
     "postcss": "^8.5.6",
+    "sharp": "^0.34.5",
     "tailwindcss": "^3.4.17"
   },
   "author": "",

@@ -2,3 +2,46 @@
   background-color: var(--color-accent);
   color: var(--color-bg);
 }
+
+#content:focus { outline: none; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+.not-found {
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 16px;
+    font-size: 20px;
+}
+
+.not-found h1 {
+    font: 600 min(32vw, 200px)/1 var(--font-display);
+    letter-spacing: -0.06em;
+}
+
+.not-found__track {
+    position: relative;
+    margin-top: 40px;
+    border: 2px solid;
+    border-radius: 60px;
+    width: 174px;
+    height: 90px;
+    font-size: 15px;
+    color: var(--color-text);
+    background: white;
+}
+
+.not-found__track span:first-child {
+    position: absolute;
+    top: 0;
+    left: 0;
+    offset-path: inset(0 round 60px);
+    color: #b53b22;
+    font-size: 20px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .not-found__track .running { animation: lap 1.4s linear; }
+    @keyframes lap { to { offset-distance: 100%; } }
+}

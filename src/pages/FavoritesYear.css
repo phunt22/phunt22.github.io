@@ -147,3 +147,33 @@
     width: 1rem;
     height: 1rem;
 }
+
+.favorites-year__shuffle {
+    background: transparent;
+    border: none;
+    font: 500 1rem var(--font-display);
+    color: inherit;
+    padding: 0;
+}
+
+.favorites-year__shuffle:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 420px) {
+    .filter-bar__inner:has(.filter-bar__clear) {
+        margin-right: var(--filter-bar-clear-width);
+    }
+
+    .filter-bar__button {
+        padding-inline: 0;
+    }
+
+    .filter-bar__list {
+        gap: 12px;
+    }
+
+    .themed-header:has(.favorites-year__shuffle) {
+        padding-inline: 8px;
+    }
+}

@@ -41,3 +41,23 @@
 .projects__item:hover .projects__number {
     color: white;
 }
+
+.projects__extra {
+    align-self: center;
+    padding-inline: 10px;
+    color: #aaa;
+    white-space: nowrap;
+}
+
+.projects__item {
+    flex-wrap: wrap;
+    max-width: 100%;
+}
+
+.projects__link {
+    overflow-wrap: anywhere;
+}
+
+.projects__list { padding: 24px; }
+.projects__link, .projects__number { color: #999; }
+.projects__link:focus-visible { color: white; }

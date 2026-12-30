@@ -42,3 +42,6 @@ yarn-error.log*
 # Private Files
 *.pem
 *.key
+
+# Generated thumbnails and social cards
+/public/generated/

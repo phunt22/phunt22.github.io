@@ -1,11 +1,11 @@
 import { Link, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import BackLink from './BackLink';
 import './ThemedPageHeader.css';
 
 const NAV_PAGES = [
-    { to: '/featured', label: 'featured', match: '/featured' },
+    { to: '/projects', label: 'projects', match: '/projects' },
     { to: '/favorites', label: 'favorites', match: '/favorites' },
-    { to: '/thoughts', label: 'thoughts', match: '/thoughts' },
+    { to: '/writing', label: 'writing', match: '/writing' },
 ];
 
 export default function ThemedPageHeader({ title, backTo = '/favorites', theme, children }) {
@@ -13,19 +13,8 @@ export default function ThemedPageHeader({ title, backTo = '/favorites', theme, 
     const otherPages = NAV_PAGES.filter((page) => !pathname.startsWith(page.match));
 
     return (
-        <div className="themed-header" style={{ backgroundColor: theme.bg }}>
-            <Link to={backTo}>
-                <motion.button
-                    className="themed-header__back"
-                    style={{ color: theme.text }}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                >
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                    </svg>
-                </motion.button>
-            </Link>
+        <div className="themed-header" style={{ backgroundColor: theme.bg, color: theme.text }}>
+            <BackLink to={backTo} />
             <h1 className="themed-header__title" style={{ color: theme.text }}>
                 {title}
             </h1>

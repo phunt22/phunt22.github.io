@@ -1,8 +1,21 @@
 import ThoughtPage from '../components/ThoughtPage';
 
+const RAINIER_CAN = {
+    src: '/assets/thoughts/cedars-rainier.png',
+    alt: 'Two pixel-art Rainier beer cans',
+    width: 140,
+    height: 256,
+    size: 64,
+    gap: 2,
+    pixelated: true,
+};
+
 export default function Cedars() {
     return (
-        <ThoughtPage title="Cedars">
+        <ThoughtPage
+            title="Cedars"
+            image={[RAINIER_CAN, RAINIER_CAN]}
+        >
             <p>
                 Recently, I drove by Cedars in the U District, only to see that they were moving.
                 I’m not sure if this is even true, but I always thought that their name was an

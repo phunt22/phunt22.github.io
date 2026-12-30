@@ -1,18 +1,37 @@
 .thought-page {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: var(--space-3xl) var(--space-xl) var(--space-4xl);
+    max-width: 720px;
+    margin: 0;
+    padding: var(--space-3xl) var(--space-xl) var(--space-4xl) clamp(var(--space-xl), 14vw, 260px);
 }
 
 .thought-page__header {
     margin-bottom: var(--space-3xl);
 }
 
+.thought-page__lead-images {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xl);
+}
+
+.thought-page__lead-image {
+    display: block;
+    width: clamp(140px, 30vw, 220px);
+    height: auto;
+}
+
+.thought-page__lead-image--pixelated {
+    image-rendering: pixelated;
+}
+
 .thought-page__title {
-    font-family: var(--font-alt);
-    font-weight: 700;
-    font-size: var(--text-3xl);
-    line-height: 1.15;
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    font-weight: 800;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
     margin: 0 0 var(--space-sm);
     color: var(--color-text);
 }
@@ -24,9 +43,11 @@
 }
 
 .thought-page__body {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
     color: var(--color-text);
-    font-size: var(--text-md);
-    line-height: 1.7;
+    font-size: 1.25rem;
+    line-height: 1.6;
 }
 
 .thought-page__body p {
@@ -70,9 +91,10 @@
 }
 
 .thought-page__section {
-    font-family: var(--font-alt);
+    font-family: var(--font-serif);
     font-weight: 700;
-    font-size: var(--text-xl);
+    font-size: var(--text-2xl);
+    letter-spacing: -0.02em;
     margin: var(--space-2xl) 0 var(--space-md);
     color: var(--color-text);
 }
@@ -84,5 +106,21 @@
     font-style: italic;
     font-size: var(--text-lg);
     line-height: 1.5;
+    color: var(--color-text-muted);
+}
+
+.thought-page__figure {
+    margin: 0 0 var(--space-2xl);
+}
+
+.thought-page__figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.thought-page__figure figcaption {
+    margin-top: var(--space-sm);
+    font-size: var(--text-sm);
     color: var(--color-text-muted);
 }
