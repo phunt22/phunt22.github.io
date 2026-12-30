@@ -23,7 +23,7 @@
 .not-found__track {
     position: relative;
     margin-top: 40px;
-    border: 2px solid;
+    border: 2px solid rgb(39, 59, 123);
     border-radius: 60px;
     width: 174px;
     height: 90px;
@@ -32,16 +32,18 @@
     background: white;
 }
 
-.not-found__track span:first-child {
+.not-found__dot {
     position: absolute;
     top: 0;
     left: 0;
     offset-path: inset(0 round 60px);
-    color: #b53b22;
-    font-size: 20px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgb(238, 123, 72);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .not-found__track .running { animation: lap 1.4s linear; }
+    .not-found__dot.running { animation: lap 1.4s linear; }
     @keyframes lap { to { offset-distance: 100%; } }
 }
