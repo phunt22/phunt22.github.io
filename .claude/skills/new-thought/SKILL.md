@@ -16,7 +16,7 @@ The user will hand you raw text/notes for a new thought. Format it into a `Thoug
 From the title, derive:
 - **slug** — kebab-case, lowercase, no punctuation (e.g. `on-letting-go`)
 - **component name** — PascalCase from the slug (e.g. `OnLettingGo`)
-- **route path** — `/thoughts/<slug>`
+- **route path** — `/writing/<slug>`
 - **file path** — `src/pages/<ComponentName>.js`
 
 ## The post file
@@ -80,7 +80,7 @@ Estimate at ~200 words/minute. Round to the nearest minute, minimum `"1 min read
 
 In `src/App.js`:
 1. Add `import OnLettingGo from './pages/OnLettingGo';` near the other page imports.
-2. Add `<Route path="/thoughts/on-letting-go" element={<OnLettingGo />} />` next to the existing `/thoughts` route.
+2. Add `<Route path="/writing/on-letting-go" element={<OnLettingGo />} />` next to the existing `/writing` route.
 
 ## Index entry
 

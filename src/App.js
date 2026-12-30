@@ -10,7 +10,7 @@ import FavoritesYear from './pages/FavoritesYear';
 import Thoughts from './pages/Thoughts';
 import Cedars from './pages/Cedars';
 import IWillHelpYouMove from './pages/IWillHelpYouMove';
-import Bananza from './pages/Bananza';
+import Threshold from './pages/Threshold';
 import NotFound from './pages/NotFound';
 
 function PageInfo() {
@@ -43,11 +43,11 @@ function App() {
         <div id="content" tabIndex={-1}>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/bananza" element={<Bananza />} />
+            <Route path="/projects/:id?" element={<Projects />} />
             <Route path="/favorites" element={<Favorites />} />
             <Route path="/favorites/:year" element={<FavoritesYear />} />
             <Route path="/writing" element={<Thoughts />} />
+            <Route path="/writing/threshold" element={<Threshold />} />
             <Route path="/writing/cedars" element={<Cedars />} />
             <Route path="/writing/i-will-help-you-move" element={<IWillHelpYouMove />} />
             {Object.entries(redirects).map(([from, to]) => (

@@ -1,9 +1,17 @@
 export const thoughts = [
     {
+        slug: 'threshold',
+        added: '2026-12-29',
+        image: '/assets/thoughts/threshold-1.jpeg',
+        title: 'Threshold',
+        published: true,
+    },
+    {
         slug: 'cedars',
         added: '2026-12-29',
         image: '/assets/thoughts/cedars-rainier.png',
         pixelated: true,
+        pair: true,
         title: 'Cedars',
         published: true,
     },
@@ -14,6 +22,7 @@ export const thoughts = [
     // },
     {
         slug: 'i-will-help-you-move',
+        image: '/assets/thoughts/moving-box.svg',
         title: 'I will help you move',
         published: true,
     },

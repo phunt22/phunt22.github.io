@@ -8,7 +8,7 @@ export const recent = [
     ...thoughts.filter(item => item.published).map(item => ({
         ...item, href: '/writing/' + item.slug,
     })),
-    ...projects.map(item => ({ ...item, reloadDocument: true })),
+    ...projects,
     ...favorites.map(item => ({
         ...item, href: '/favorites/' + item.year + '?pick=' + item.id,
     })),

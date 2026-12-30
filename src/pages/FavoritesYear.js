@@ -71,7 +71,7 @@ function YearGallery({ year }) {
     const [activeFilters, setActiveFilters] = useState(new Set());
 
     const theme = getYearTheme(year);
-    const [stableOrder, setOrder] = useState(() => shuffleArray(getFavoritesByYear(year)));
+    const [stableOrder] = useState(() => shuffleArray(getFavoritesByYear(year)));
     const selected = stableOrder.find(item => item.id === params.get('pick'));
     const openId = selected?.id;
 
@@ -104,11 +104,7 @@ function YearGallery({ year }) {
 
     return (
         <>
-            <ThemedPageHeader title={year} backTo="/favorites" theme={theme}>
-                <button className="favorites-year__shuffle" onClick={() => setOrder(shuffleArray)}>
-                    shuffle
-                </button>
-            </ThemedPageHeader>
+            <ThemedPageHeader title={year} backTo="/favorites" theme={theme} />
             <AnimatedPage>
             <div className="favorites-year">
                 <div className={wrapperClassName} onPointerMove={restoreHover}>

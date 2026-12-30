@@ -148,17 +148,7 @@
     height: 1rem;
 }
 
-.favorites-year__shuffle {
-    background: transparent;
-    border: none;
-    font: 500 1rem var(--font-display);
-    color: inherit;
-    padding: 0;
-}
 
-.favorites-year__shuffle:hover {
-    text-decoration: underline;
-}
 
 @media (max-width: 420px) {
     .filter-bar__inner:has(.filter-bar__clear) {
@@ -173,7 +163,4 @@
         gap: 12px;
     }
 
-    .themed-header:has(.favorites-year__shuffle) {
-        padding-inline: 8px;
-    }
 }

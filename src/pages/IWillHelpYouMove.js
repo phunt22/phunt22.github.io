@@ -2,7 +2,10 @@ import ThoughtPage from '../components/ThoughtPage';
 
 export default function IWillHelpYouMove() {
     return (
-        <ThoughtPage title="I will help you move">
+        <ThoughtPage
+            title="I will help you move"
+            image={{ src: '/assets/thoughts/moving-box.svg', alt: '', width: 128, height: 128, size: 108 }}
+        >
             <p>
                 Late August is that time of year when everyone is moving, both into their new
                 place and onto their next big thing. For something so universally dreaded, I think

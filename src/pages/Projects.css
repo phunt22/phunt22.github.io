@@ -1,63 +1,303 @@
-.projects {
-    min-height: 100vh;
-    /* padding: var(--space-3xl) var(--space-2xl); */
-    /* background: var(--color-bg); */
-    background: black;
-}
+/* The projects page. Laptop is .desk, phone is .phone; both are set by src/projects/engine.js. */
+html.pj-open, html.pj-open body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+html.pj-open body { position: fixed; inset: 0; }
 
-.projects__list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+.pj {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    line-height: normal;
+    letter-spacing: -.01em;
+    -webkit-tap-highlight-color: transparent;
+}
+.pj button { font: inherit; color: inherit; letter-spacing: inherit; }
+.pj img { max-width: none; }
+.pj :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.pj-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.pj .page, .pj .landing {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+.pj .page {
+    background: var(--bg);
+    color: var(--on);
+}
+.pj .scroller {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    overscroll-behavior: none;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    outline: none;
+}
+.pj .scroller::-webkit-scrollbar {
+    display: none;
+}
+.pj .content {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 3px;
+    min-height: calc(100% - var(--peek));
 }
-
-.projects__link {
-    font-family: var(--font-alt);
-    font-weight: 400;
-    font-size: clamp(3rem, 10vw, 5rem);
-    line-height: 0.8;
-    letter-spacing: -0.04em;
-    text-transform: uppercase;
-    color: #666;
+.pj .strip {
+    display: block;
+    position: relative;
+    height: var(--peek);
+    width: 100%;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
     text-decoration: none;
 }
-
-.projects__item {
-    display: flex;
-    align-items: flex-start;
-    justify-content: flex-start;
-}
-
-.projects__number {
-    /* padding: 5px; */
-    color: #666;
-}
-
-.projects__item:hover .projects__link,
-.projects__item:hover .projects__number {
-    color: white;
-}
-
-.projects__extra {
-    align-self: center;
-    padding-inline: 10px;
-    color: #aaa;
+.pj .peek {
+    position: absolute;
+    font-weight: 500;
+    font-size: 44px;
+    line-height: 48px;
+    letter-spacing: -.045em;
     white-space: nowrap;
+    left: 20px;
+    top: 20px;
+}
+.pj .page>.peek {
+    pointer-events: none;
+    opacity: 0;
+}
+.pj .title {
+    font-weight: 500;
+    font-size: 44px;
+    line-height: 48px;
+    letter-spacing: -.045em;
+    transform-origin: 0 0;
+}
+.pj .line {
+    font-size: 18px;
+    line-height: 26px;
+}
+.pj .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 52px;
+    border: 0;
+    border-radius: 26px;
+    background: var(--on);
+    color: var(--bg);
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity .15s;
+}
+.pj .btn:active {
+    opacity: .75;
+}
+.pj .text {
+    font-family: var(--font-serif);
+    letter-spacing: 0;
+    font-size: 20px;
+    line-height: 31px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.pj .tiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.pj .tiles img {
+    width: 100%;
+    border-radius: 12px;
+    display: block;
+}
+.pj .art {
+    display: block;
+    transform-origin: 0 0;
 }
 
-.projects__item {
-    flex-wrap: wrap;
+/* phone */
+.pj.phone .page .content {
+    padding: calc(20px + env(safe-area-inset-top)) 20px 56px;
+    gap: 0;
+}
+.pj .back {
+    align-self: flex-start;
+    background: none;
+    border: 0;
+    padding: 10px 12px 10px 0;
+    margin: -10px 0 10px;
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: 500;
+    cursor: pointer;
+}
+.pj.phone .page .line {
+    margin: 8px 0 24px;
+}
+.pj.phone .page .art {
+    margin: 0 auto 24px;
     max-width: 100%;
 }
-
-.projects__link {
-    overflow-wrap: anywhere;
+.pj.phone .page .btn {
+    margin-bottom: 32px;
+}
+.pj.phone .title {
+    position: relative;
+    z-index: 2;
+    align-self: flex-start;
+    white-space: nowrap;
+}
+.pj.phone .chrome {
+    display: none;
+}
+.pj .landing {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    display: flex;
+    flex-direction: column;
+    padding: calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+}
+.pj .stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    margin: 20px -20px 16px;
+    overflow: hidden;
+}
+.pj .stage .art {
+    position: absolute;
+    pointer-events: none;
+}
+.pj .pwheel {
+    position: relative;
+    height: 220px;
+    flex: none;
+}
+.pj .pwheel button {
+    position: absolute;
+    left: 0;
+    top: 88px;
+    height: 44px;
+    border: 0;
+    background: none;
+    padding: 0;
+    font-size: 36px;
+    line-height: 44px;
+    font-weight: 500;
+    letter-spacing: -.04em;
+    white-space: nowrap;
+    text-align: left;
+}
+.pj .foot {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 16px;
+}
+.pj .foot .line {
+    min-height: 52px;
 }
 
-.projects__list { padding: 24px; }
-.projects__link, .projects__number { color: #999; }
-.projects__link:focus-visible { color: white; }
+/* laptop */
+.pj.desk .chrome {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+.pj.desk .chrome>* {
+    pointer-events: auto;
+    position: absolute;
+}
+.pj .wheel {
+    left: 0;
+    top: calc(50% - 231px);
+    width: 310px;
+    height: 462px;
+    overflow: hidden;
+}
+.pj .wheel a {
+    position: absolute;
+    left: 24px;
+    top: 210px;
+    font-size: 32px;
+    line-height: 42px;
+    font-weight: 500;
+    letter-spacing: -.035em;
+    white-space: nowrap;
+    text-decoration: none;
+}
+.pj .wheel a.here {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 5px;
+}
+.pj .about {
+    left: calc(50% + 436px);
+    right: 24px;
+    max-width: 260px;
+    top: calc(50% - 14px);
+    font-size: 20px;
+    line-height: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.pj .about .btn {
+    align-self: flex-start;
+    height: 44px;
+    padding: 0 22px;
+}
+.pj.desk .content {
+    align-items: center;
+    padding: 150px 0 130px;
+    gap: 84px;
+}
+.pj.desk .text {
+    width: 660px;
+    font-size: 24px;
+    line-height: 37px;
+    gap: 28px;
+}
+.pj.desk .tiles {
+    width: 660px;
+    gap: 14px;
+    margin: 0 auto;
+}
+.pj.desk .peek {
+    left: calc(50% - 330px);
+    top: 24px;
+    font-size: 48px;
+}
+
+.pj.desk .site-header { left: 0; right: 0; top: 0; pointer-events: none; }
+.pj.desk .site-header a { pointer-events: auto; }
+.pj .landing .site-header { margin: -20px -20px 0; }
+
+/* links under the button */
+.pj .links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.pj .more { font-size: 18px; line-height: 26px; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.pj.phone .links { flex-direction: column; align-items: stretch; text-align: center; margin-bottom: 32px; }
+
+/* your writing */
+.pj .text h2 { font: 500 1.35em/1.2 var(--font-body); letter-spacing: -.03em; margin-top: .6em; }
+.pj .text a { text-underline-offset: .18em; text-decoration-thickness: 1px; }
+.pj .text .figure img { width: 100%; border-radius: 12px; }
+
+/* small laptops: no room for the column on the right, so it sits under the picture */
+.pj.narrow .content { align-items: flex-start; padding-left: 320px; padding-right: 32px; gap: 56px; }
+.pj.narrow .text, .pj.narrow .tiles { width: 100%; max-width: 660px; margin: 0; }
+.pj.narrow .about { max-width: 660px; }
+.pj.narrow .peek { left: 320px; }
