@@ -1,6 +1,9 @@
 export const thoughts = [
     {
         slug: 'cedars',
+        added: '2026-12-29',
+        image: '/assets/thoughts/cedars-rainier.png',
+        pixelated: true,
         title: 'Cedars',
         published: true,
     },

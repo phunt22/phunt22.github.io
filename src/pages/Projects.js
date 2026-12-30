@@ -1,18 +1,6 @@
 import './Projects.css';
 import ThemedPageHeader from '../components/ThemedPageHeader';
-import { featured } from '../data/featured';
-
-const projects = [
-    { title: 'BINGO', href: '/projects/bingo/' },
-    { title: 'Alex Brandon Portfolio', href: 'https://alexbrandon.co/' },
-    { title: 'Model Madness', href: 'https://modelmadness.dev/' },
-    { title: 'Bananza', href: 'https://playbananza.com/' },
-    ...featured.map(({ title, attachments }) => ({
-        title,
-        href: attachments[0].url,
-        extras: attachments.slice(1),
-    })),
-];
+import { projects } from '../data/projects';
 
 export default function Projects() {
     return (
