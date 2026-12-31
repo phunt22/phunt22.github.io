@@ -6,7 +6,7 @@
 const projects = [
     {
         id: 'bananza', title: 'Bananza', line: 'Multiplayer word game for the browser',
-        bg: '#EAD255', text: '#171200', art: { laptop: 780, phone: 350, wheel: 350, ratio: .628 },
+        bg: '#EAD255', text: '#171200', art: { laptop: 780, phone: 350, wheel: 350, ratio: .6296 },
         links: [['Play Bananza', 'https://playbananza.com/']],
     },
     {

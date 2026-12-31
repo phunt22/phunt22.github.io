@@ -28,10 +28,11 @@
 .thought-page__title {
     font-family: var(--font-serif);
     font-optical-sizing: auto;
-    font-weight: 800;
-    font-size: clamp(3rem, 8vw, 5.5rem);
-    line-height: 0.95;
-    letter-spacing: -0.035em;
+    font-weight: 500;
+    font-size: clamp(2.25rem, 4vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
     margin: 0 0 var(--space-sm);
     color: var(--color-text);
 }
@@ -124,37 +125,4 @@
     margin-top: var(--space-sm);
     font-size: var(--text-sm);
     color: var(--color-text-muted);
-}
-
-.next-essay {
-    display: flex;
-    align-items: center;
-    gap: clamp(20px, 3vw, 36px);
-    margin-top: clamp(80px, 9vw, 112px);
-    text-decoration: none;
-}
-
-.next-essay__art {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 2%;
-    flex: none;
-    width: clamp(70px, 8vw, 112px);
-    aspect-ratio: 1;
-}
-
-.next-essay__art img { width: 100%; height: 100%; object-fit: contain; }
-.next-essay__art--pair img { width: 43%; image-rendering: pixelated; }
-
-.next-essay__title {
-    font: 700 clamp(32px, 3.6vw, 52px)/1.05 var(--font-serif);
-    letter-spacing: -.04em;
-    text-wrap: balance;
-}
-
-.next-essay:is(:hover, :focus-visible) .next-essay__title {
-    text-decoration: underline;
-    text-decoration-thickness: .03em;
-    text-underline-offset: .12em;
 }

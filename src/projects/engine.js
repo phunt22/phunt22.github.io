@@ -33,7 +33,7 @@ function artEl(p,w){const i=new Image(),{ratio,round}=p.art;i.src=p.image;i.alt=
 const link=([label,url],c)=>`<a class="${c}" target="_blank" rel="noopener" href="${url}">${label}</a>`;
 const linksEl=p=>p.links.length?`<div class="links">${p.links.map((l,k)=>link(l,k?'more':'btn')).join('')}</div>`:'';
 function buildPage(i){
-  const p=P[i],n=P[mod(i+1,N)],el=$('section','page');el.style.setProperty('--bg',p.bg);el.style.setProperty('--on',p.text);
+  const p=P[i],n=P[mod(i+1,N)],el=$('main','page');el.style.setProperty('--bg',p.bg);el.style.setProperty('--on',p.text);
   const sc=$('div','scroller');sc.tabIndex=-1;sc.setAttribute('role','region');sc.setAttribute('aria-label',p.title);const c=$('div','content');
   const art=artEl(p,phone?Math.min(p.art.phone,W-40):Math.min(p.art.laptop,narrow?W-352:W-660)),o={i,el,sc,c,art,fade:[]};
   const add=e=>{c.append(e);o.fade.push(e)};
@@ -48,12 +48,13 @@ function buildPage(i){
   o.peek=$('span','peek',p.title);o.peek.setAttribute('aria-hidden','true');o.peek.style.opacity=0;el.append(o.peek);
   o.chrome=$('div','chrome');
   if(!phone){o.chrome.append($('header','site-header',headerHTML('projects')));o.wheel=buildWheel(i);o.chrome.append(o.wheel.el);if(!narrow)o.chrome.append(about())}
-  el.append(o.chrome);bindPull(o);return o}
+  el.prepend(o.chrome);bindPull(o);return o}   // first in the page, so Tab reaches the menu before the project
 const newTab=e=>e.metaKey||e.ctrlKey||e.shiftKey||e.altKey;
 const FADE=[1,.62,.44,.3,.18,.09,0,0];const fade=d=>{d=Math.min(6,Math.abs(d));const a=Math.floor(d);return lerp(FADE[a],FADE[a+1],d-a)};
 function buildWheel(i){const el=$('nav','wheel');el.setAttribute('aria-label','Projects');const as=P.map((p,j)=>{const a=$('a',j===i?'here':'',p.title);a.href=p.href;if(j===i)a.setAttribute('aria-current','page');a.onclick=e=>{if(newTab(e))return;e.preventDefault();if(j!==cur.i)jump(j)};a.onfocus=()=>{if(a.matches(':focus-visible'))WH.t=WH.x+near(WH.x,j),run()};el.append(a);return a});
   el.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();WH.t+=norm(e)/70;WH.last=performance.now();WH.free=true;run()},{passive:false});return{el,as}}
-function drawWheel(o,w){if(!o||!o.wheel)return;o.wheel.as.forEach((a,j)=>{const d=near(w,j),f=fade(d);a.style.transform=`translateY(${d*42}px)`;a.style.opacity=j===o.i&&f>0?1:f;a.style.visibility=f>0.01?'visible':'hidden'})}
+// Both pages in a transition draw the same wheel: one underlined name (sel), and p is how far along the change is.
+function drawWheel(o,w,sel,p){if(!o||!o.wheel)return;o.wheel.as.forEach((a,j)=>{const d=near(w,j),f=fade(d);a.style.transform=`translateY(${d*42}px)`;a.style.opacity=j===cur.i&&f>0?Math.max(f,1-p*4):f;a.classList.toggle('here',j===sel);a.style.visibility=f>0.01?'visible':'hidden'})}
 
 /* ---------- state ---------- */
 let cur,sheet,prev,isJump=false;
@@ -81,7 +82,7 @@ function draw(){
   sheet.el.style.visibility=on&&!down?'visible':'hidden';if(on&&down&&prev.el.style.visibility!=='visible')prev.sc.scrollTop=maxTop(prev);prev.el.style.visibility=on&&down?'visible':'hidden';
   const other=down?prev:sheet;
   if(on){if(down)prev.sc.style.transform=ty(-(D-x));else place(sheet,D-x,1-p,isJump)}
-  if(!phone){const w=WH.x+p*near(WH.x,other.i);drawWheel(cur,w);if(on)drawWheel(other,w);if(R)drawWheel(R.ghost,w)}}
+  if(!phone){const w=WH.x+p*near(WH.x,other.i),sel=p<.5?cur.i:other.i;drawWheel(cur,w,sel,p);if(on)drawWheel(other,w,sel,p);if(R)drawWheel(R.ghost,w,sel,p)}}
 function clean(o){for(const e of[o.el,o.chrome,o.c,o.sc])e.style.transform='';o.el.style.visibility='';o.el.inert=false;if(o.back)o.back.style.opacity='';o.peek.style.opacity=0}
 let R=null;   // what is left of a landing after the new page has taken over
 function dropGhost(){if(R){R.ghost.el.remove();R=null;if(cur)clean(cur)}}
@@ -201,6 +202,8 @@ function sync(id){want=id;if(morphing||dead)return;const i=index(id);
   if(L){if(i>=0)open(i,false)}else if(phone&&i<0){if(cur)close()}else if(cur&&Math.max(0,i)!==cur.i)show(Math.max(0,i))}
 app.addEventListener('click',e=>{const a=e.target.closest('.site-header a');if(!a||newTab(e))return;e.preventDefault();const to=a.getAttribute('href');
   if(to!=='/projects')host.leave(to);else if(cur&&cur.i)jump(0)},{signal:off.signal});
+// The scroller holds focus so arrow keys work; the first Tab still starts from the menu.
+on('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey&&!phone&&cur&&document.activeElement===cur.sc){e.preventDefault();cur.chrome.querySelector('a').focus()}});
 on('keydown',e=>{if(cur&&!e.target.closest('a,button')&&M.mode==='idle'&&!calm&&!e.repeat){const d=['ArrowDown',' ','PageDown'].includes(e.key)?1:['ArrowUp','PageUp'].includes(e.key)?-1:0;if(d&&atEdge(cur,d)){e.preventDefault();M.dir=d;M.mode='back';M.v=2200;run()}}});
 // Follow the real size of the page: Safari can report no height while loading, and phones change it as toolbars move.
 let again=0;
