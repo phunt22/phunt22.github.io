@@ -53,7 +53,8 @@ const newTab=e=>e.metaKey||e.ctrlKey||e.shiftKey||e.altKey;
 const FADE=[1,.62,.44,.3,.18,.09,0,0];const fade=d=>{d=Math.min(6,Math.abs(d));const a=Math.floor(d);return lerp(FADE[a],FADE[a+1],d-a)};
 function buildWheel(i){const el=$('nav','wheel');el.setAttribute('aria-label','Projects');const as=P.map((p,j)=>{const a=$('a',j===i?'here':'',p.title);a.href=p.href;if(j===i)a.setAttribute('aria-current','page');a.onclick=e=>{if(newTab(e))return;e.preventDefault();if(j!==cur.i)jump(j)};a.onfocus=()=>{if(a.matches(':focus-visible'))WH.t=WH.x+near(WH.x,j),run()};el.append(a);return a});
   el.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();WH.t+=norm(e)/70;WH.last=performance.now();WH.free=true;run()},{passive:false});return{el,as}}
-function drawWheel(o,w){if(!o||!o.wheel)return;o.wheel.as.forEach((a,j)=>{const d=near(w,j),f=fade(d);a.style.transform=`translateY(${d*42}px)`;a.style.opacity=j===o.i&&f>0?1:f;a.style.visibility=f>0.01?'visible':'hidden'})}
+// Both pages in a transition draw the same wheel: one underlined name (sel), and p is how far along the change is.
+function drawWheel(o,w,sel,p){if(!o||!o.wheel)return;o.wheel.as.forEach((a,j)=>{const d=near(w,j),f=fade(d);a.style.transform=`translateY(${d*42}px)`;a.style.opacity=j===cur.i&&f>0?Math.max(f,1-p*4):f;a.classList.toggle('here',j===sel);a.style.visibility=f>0.01?'visible':'hidden'})}
 
 /* ---------- state ---------- */
 let cur,sheet,prev,isJump=false;
@@ -81,7 +82,7 @@ function draw(){
   sheet.el.style.visibility=on&&!down?'visible':'hidden';if(on&&down&&prev.el.style.visibility!=='visible')prev.sc.scrollTop=maxTop(prev);prev.el.style.visibility=on&&down?'visible':'hidden';
   const other=down?prev:sheet;
   if(on){if(down)prev.sc.style.transform=ty(-(D-x));else place(sheet,D-x,1-p,isJump)}
-  if(!phone){const w=WH.x+p*near(WH.x,other.i);drawWheel(cur,w);if(on)drawWheel(other,w);if(R)drawWheel(R.ghost,w)}}
+  if(!phone){const w=WH.x+p*near(WH.x,other.i),sel=p<.5?cur.i:other.i;drawWheel(cur,w,sel,p);if(on)drawWheel(other,w,sel,p);if(R)drawWheel(R.ghost,w,sel,p)}}
 function clean(o){for(const e of[o.el,o.chrome,o.c,o.sc])e.style.transform='';o.el.style.visibility='';o.el.inert=false;if(o.back)o.back.style.opacity='';o.peek.style.opacity=0}
 let R=null;   // what is left of a landing after the new page has taken over
 function dropGhost(){if(R){R.ghost.el.remove();R=null;if(cur)clean(cur)}}

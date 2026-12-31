@@ -23,6 +23,7 @@ html.pj-open body { position: fixed; inset: 0; }
     position: absolute;
     inset: 0;
     overflow: hidden;
+    isolation: isolate; /* keeps a page's own layers from painting over the page sliding in */
 }
 .pj .page {
     background: var(--bg);
