@@ -6,36 +6,21 @@ import './Thoughts.css';
 
 export default function Thoughts() {
     return (
-        <main>
+        <>
             <SiteHeader current="writing" />
-            <h1 className="thoughts__title">Writing</h1>
             <AnimatedPage>
-                <ul className="thoughts">
-                    {thoughts.map(({ slug, published, title, blurb, image, pair }) => {
-                        const content = (
-                            <>
-                                <div className="thoughts__art">
-                                    {image && <img src={image} alt="" />}
-                                    {pair && image && <img src={image} alt="" />}
-                                </div>
-                                <div>
-                                    <h2>{title}</h2>
-                                    {blurb && <p>{blurb}</p>}
-                                </div>
-                            </>
-                        );
-                        return (
+                <main className="thoughts">
+                    <h1>Writing</h1>
+                    <ul>
+                        {thoughts.map(({ slug, published, title, blurb }) => (
                             <li key={slug}>
-                                {published ? (
-                                    <Link to={'/writing/' + slug} className="thoughts__entry">{content}</Link>
-                                ) : (
-                                    <div className="thoughts__entry thoughts__draft">{content}</div>
-                                )}
+                                <h2>{published ? <Link to={'/writing/' + slug}>{title}</Link> : title}</h2>
+                                {blurb && <p>{blurb}</p>}
                             </li>
-                        );
-                    })}
-                </ul>
+                        ))}
+                    </ul>
+                </main>
             </AnimatedPage>
-        </main>
+        </>
     );
 }
